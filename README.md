@@ -172,5 +172,9 @@ Before adopting this pattern for real traffic, add authentication, tenant author
 - [ADR 0001: Kafka-compatible stream](docs/adrs/0001-use-kafka-compatible-stream.md)
 - [ADR 0002: at-least-once delivery with idempotent effects](docs/adrs/0002-idempotency-and-at-least-once-delivery.md)
 
+## What this pattern protects in production
+
+A partner can report the same purchase twice. A retry may be valid, but it should not credit a customer’s wallet a second time. This reference makes duplicate handling inspectable at ingestion and at the consumer. The [Savyour case study](https://uzairkhatri.com/work/savyour/) describes that production constraint and its trade-offs; this repository is a separate reference implementation. For a broader architecture review, see the [SaaS architecture guide](https://uzairkhatri.com/services/saas-architecture/).
+
 Built by [Uzair Khatri](https://uzairkhatri.com). Licensed under [MIT](LICENSE).
 
