@@ -150,6 +150,21 @@ Do not copy numbers from another machine into this README. If you publish result
 - Kafka/PostgreSQL/Redis deployment details;
 - p50/p95/p99 latency, error rate, consumer lag, and DLQ rate.
 
+## Before adding capacity
+
+When an existing workflow falls behind demand, first establish where work accumulates. Adding workers can make contention worse if the actual constraint is a shared database or a hot partition.
+
+| Symptom | What to measure |
+| --- | --- |
+| Requests slow down before acceptance | API latency, Redis reservation latency, producer acknowledgment latency |
+| Requests are accepted but work finishes late | Consumer lag by partition, processing duration and queue age |
+| One customer is consistently slower | Partition-key skew and per-tenant workload distribution |
+| Retries increase under load | Error classes, retry volume, duplicate suppression and DLQ rate |
+
+These are diagnostic starting points, not claims that the reference implements every metric. Use its integration test, load harness and trace instrumentation to establish a baseline, then instrument missing signals before proposing a scale-out change.
+
+For a broader decision framework, see [what to do when business growth outpaces software](https://uzairkhatri.com/library/growth-outpaces-software/).
+
 ## Design Notes
 
 - **Delivery model:** at-least-once delivery with Redis idempotency at ingestion and transactional PostgreSQL idempotency at consumers.
